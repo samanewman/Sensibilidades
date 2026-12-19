@@ -18,8 +18,12 @@
       <h1 class="text-xl font-bold">
         <a href="index.html">Facundo Mamondiz PH</a>
       </h1>
+
+      <!-- Botón hamburguesa - solo se ve en celu -->
+      <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button>
+
       <nav>
-        <ul class="flex space-x-6">
+        <ul id="navLinks" class="nav-links flex space-x-6">
           <li><a href="#obra" class="hover:text-gray-600">Obra</a></li>
           <li><a href="#instagram" class="hover:text-gray-600">Sensibilidades Psico UBA</a></li>
           <li><a href="#sobre-mi" class="hover:text-gray-600">Sobre mí</a></li>
@@ -42,13 +46,13 @@
     <h2>Obra</h2>
     <div class="galeria">
       <a data-fancybox="gallery" href="fotos/obra/01.jpg">
-        <img src="fotos/obra/01thumb.jpg" alt="Foto 1" class="thumb">
+        <img src="fotos/obra/01thumb.jpg" alt="Foto 1" class="thumb" loading="lazy">
       </a>
       <a data-fancybox="gallery" href="fotos/obra/02.jpg">
-        <img src="fotos/obra/02thumb.jpg" alt="Foto 2" class="thumb">
+        <img src="fotos/obra/02thumb.jpg" alt="Foto 2" class="thumb" loading="lazy">
       </a>
       <a data-fancybox="gallery" href="fotos/obra/03.jpg">
-        <img src="fotos/obra/03thumb.jpg" alt="Foto 3" class="thumb">
+        <img src="fotos/obra/03thumb.jpg" alt="Foto 3" class="thumb" loading="lazy">
       </a>
     </div>
   </section>
@@ -112,5 +116,22 @@
 
   <!-- Fancybox JS -->
   <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+
+  <!-- Menú hamburguesa -->
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const links = document.getElementById('navLinks');
+    btn.addEventListener('click', () => {
+      links.classList.toggle('open');
+      btn.textContent = links.classList.contains('open') ? '✕' : '☰';
+    });
+    // Cerrar menú cuando tocan un link
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        btn.textContent = '☰';
+      });
+    });
+  </script>
 </body>
 </html>
