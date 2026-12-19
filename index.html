@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Fotográfico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fancybox CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
+  <!-- Tu CSS personalizado -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-900 font-sans">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full bg-white shadow-sm z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold">Facundo Mamondiz PH</h1>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="#obra" class="hover:text-gray-600">Obra</a></li>
+          <li><a href="#instagram" class="hover:text-gray-600">Sensibilidades Psico UBA</a></li>
+          <li><a href="#sobre-mi" class="hover:text-gray-600">Sobre mí</a></li>
+          <li><a href="#contacto" class="hover:text-gray-600">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Capturando Momentos</h2>
+      <p>Fotografía minimalista y auténtica</p>
+    </div>
+  </section>
+  
+  <!-- Galería con Fancybox -->
+  <section id="obra" class="obra">
+    <h2>Obra</h2>
+    <div class="galeria">
+      <a data-fancybox="gallery" href="Fotos/Obra/01.jpg">
+        <img src="Fotos/Obra/01thumb.jpg" alt="Foto 1" class="thumb">
+      </a>
+      <a data-fancybox="gallery" href="Fotos/Obra/02.jpg">
+        <img src="Fotos/Obra/02thumb.jpg" alt="Foto 2" class="thumb">
+      </a>
+      <a data-fancybox="gallery" href="Fotos/Obra/03.jpg">
+        <img src="Fotos/Obra/03thumb.jpg" alt="Foto 3" class="thumb">
+      </a>
+    </div>
+  </section>
+
+    <!-- Galeria sensibilidades -->
+    <section id="instagram" class="instagram">
+      <h2>Instagram Sensibilidades</h2>
+      <div id="instafeed" class="insta-grid"></div>
+      <div class="insta-grid">
+        <!-- 1 - Lara / Ramos - Recibida -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGpJXcoFjO/" data-instgrm-version="14"></blockquote>
+
+        <!-- 2 - ME RECIBÍ - Banda violeta -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGndiHIIAp/" data-instgrm-version="14"></blockquote>
+
+        <!-- 3 - Ludmila Musso - Lic. Psicología -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGlpDVIO9N/" data-instgrm-version="14"></blockquote>
+
+        <!-- 4 - Inés Sotelo - Última clase teórica -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgIzMQQIAHc/" data-instgrm-version="14"></blockquote>
+
+        <!-- 5 - Práctico - Gabriel Ruiz -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DexflW1kTUD/" data-instgrm-version="14"></blockquote>
+
+        <!-- 6 - Semana Clínica - Freud -->
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DduWWdGEdYI/" data-instgrm-version="14"></blockquote>
+      </div>
+
+<script async src="//www.instagram.com/embed.js"></script>
+      
+    </section>
+    
+
+    
+  
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="about">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2>Sobre mí</h2>
+      <p>
+        Soy Facundo Mamondiz, Licenciado en psicología y fotógrafo apasionado por capturar momentos auténticos y minimalistas.
+        Mi trabajo busca transmitir emociones reales y una estética limpia que resalte la esencia de cada persona y lugar.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contact">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2>Contacto</h2>
+      <p>¿Querés trabajar conmigo o tenés alguna consulta? Escribime:</p>
+      <p class="mt-4">
+        <a href="mailto:facundo@example.com" class="contact-link">f.mamondiz@gmail.com</a>
+      </p>
+      <div class="social mt-6">
+        <a href="https://instagram.com/sensibilidades_psicouba" target="_blank">Instagram</a> |
+        <a href="https://www.linkedin.com/in/facundo-mamondiz/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fancybox JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script>
+</body>
+</html>
