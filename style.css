@@ -1,280 +1,37 @@
-/* Importar fuentes de Google */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Roboto:wght@300;400;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Roboto', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; color: #111; }
+h1 { font-size: clamp(1.3rem, 5vw, 2.5rem); }
+h2 { font-size: clamp(1.6rem, 6vw, 2rem); margin-bottom: 1rem; }
+header { background: #fff; border-bottom: 1px solid #eaeaea; }
+header nav a { text-decoration: none; color: #333; }
+header nav a:hover { color: #666; }
+.hero { min-height: 520px; height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; background: url("fotos/header/01.jpg") no-repeat center center; background-size: cover; position: relative; padding: 2rem 1rem; margin-top: 60px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+.hero-content { position: relative; color: #fff; z-index: 1; max-width: 90vw; }
+.hero-content h2 { font-size: clamp(2rem, 10vw, 3rem); margin-bottom: 0.5rem; color: #fff; }
+.hero-content p { font-size: clamp(1rem, 4vw, 1.2rem); color: #fff; }
+.obra { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; text-align: center; scroll-margin-top: 80px; }
+.instagram { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; text-align: center; scroll-margin-top: 80px; }
 
-/* Reset básico */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* INSTAGRAM - CELU: 1 columna */
+.insta-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 540px; margin: 0 auto; }
+.insta-grid blockquote { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; }
 
-/* Tipografía */
-body {
-  font-family: 'Roboto', sans-serif;
-  color: #1a1a1a;
-  background-color: #ffffff;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
+.galeria { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.thumb { width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto; }
+.about { background: #fafafa; padding: 3rem 1rem; text-align: center; scroll-margin-top: 80px; }
+.about p { max-width: 600px; margin: 0 auto; color: #444; }
+.contact { background: #fff; padding: 3rem 1rem; text-align: center; border-top: 1px solid #eee; scroll-margin-top: 80px; }
+.contact-link { font-weight: 600; color: #111; text-decoration: none; }
+.social a { color: #333; text-decoration: none; margin: 0 0.5rem; display: inline-block; padding: 10px 6px; }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  color: #111111;
-}
-
-h1 {
-  font-size: clamp(1.3rem, 5vw, 2.5rem);
-}
-
-h2 {
-  font-size: clamp(1.6rem, 6vw, 2rem);
-  margin-bottom: 1rem;
-}
-
-/* Header */
-header {
-  background: #fff;
-  border-bottom: 1px solid #eaeaea;
-}
-
-header nav a {
-  text-decoration: none;
-  color: #333;
-  transition: color 0.3s ease;
-}
-
-header nav a:hover {
-  color: #666;
-}
-
-/* ===== MENÚ - REGLA BASE: COMPU ===== */
-/* En compu: menú visible en fila, botón OCULTO siempre */
-.nav-links {
-  display: flex !important;
-  gap: 1.5rem;
-  list-style: none;
-  align-items: center;
-}
-
-.menu-btn {
-  display: none !important;
-  font-size: 1.8rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px 8px;
-  line-height: 1;
-  color: #111;
-}
-
-/* Hero con imagen de fondo */
-.hero {
-  min-height: 520px;
-  height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: url("fotos/header/01.jpg") no-repeat center center;
-  background-size: cover;
-  position: relative;
-  padding: 2rem 1rem;
-  margin-top: 60px;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-}
-
-.hero-content {
-  position: relative;
-  color: #fff;
-  z-index: 1;
-  max-width: 90vw;
-}
-
-.hero-content h2 {
-  font-size: clamp(2rem, 10vw, 3rem);
-  margin-bottom: 0.5rem;
-  color: #fff;
-}
-
-.hero-content p {
-  font-size: clamp(1rem, 4vw, 1.2rem);
-  color: #fff;
-}
-
-/* Sección Trabajos */
-.obra {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  text-align: center;
-  scroll-margin-top: 80px;
-}
-
-.obra h2 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-}
-
-/* Sección Instagram - 6 EN UNA SOLA COLUMNA */
-.instagram {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-  text-align: center;
-  scroll-margin-top: 80px;
-}
-
-.instagram h2 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-}
-
-.insta-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  max-width: 540px;
-  margin: 0 auto;
-}
-
-.insta-grid blockquote {
-  margin: 0 auto !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  max-width: 540px !important;
-}
-
-/* Galería */
-.galeria {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.thumb {
-  width: 100%;
-  max-width: 350px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  border-radius: 0;
-  transition: transform 0.3s ease;
-}
-
-@media (hover: hover) {
-  .thumb:hover {
-    transform: scale(1.05);
-  }
-}
-
-/* Sección Sobre mí */
-.about {
-  background: #fafafa;
-  padding: 3rem 1rem;
-  text-align: center;
-  scroll-margin-top: 80px;
-}
-
-.about h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.about p {
-  max-width: 600px;
-  margin: 0 auto;
-  color: #444;
-  line-height: 1.6;
-  padding: 0 0.5rem;
-}
-
-/* Sección Contacto */
-.contact {
-  background: #fff;
-  padding: 3rem 1rem;
-  text-align: center;
-  border-top: 1px solid #eee;
-  scroll-margin-top: 80px;
-}
-
-.contact h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.contact p {
-  color: #444;
-}
-
-.contact-link {
-  font-weight: 600;
-  color: #111;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.contact-link:hover {
-  color: #666;
-}
-
-.social a {
-  color: #333;
-  text-decoration: none;
-  margin: 0 0.5rem;
-  transition: color 0.3s ease;
-  display: inline-block;
-  padding: 10px 6px;
-}
-
-.social a:hover {
-  color: #666;
-}
-
-/* ===== CELU - hasta 767px ===== */
-@media (max-width: 767px) {
-  /* En celu: botón VISIBLE, menú OCULTO hasta tocar */
-  .menu-btn { display: block !important; }
-  .nav-links {
-    display: none !important;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background: #fff;
-    flex-direction: column;
-    text-align: center;
-    border-bottom: 1px solid #eaeaea;
-    padding: 1rem 0;
-    gap: 0 !important;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-  }
-  .nav-links.open { display: flex !important; }
-  .nav-links li { padding: 12px 0; width: 100%; }
-  .nav-links li a { font-size: 1.1rem; display: block; }
-}
-
-/* ===== COMPU - desde 768px ===== */
-@media (min-width: 768px) {
-  .menu-btn { display: none !important; }
-  .nav-links { display: flex !important; }
-}
-
-/* ===== COMPU GRANDE ===== */
-@media (min-width: 1000px) {
+/* INSTAGRAM - COMPU: 3 por fila */
+@media (min-width: 900px) {
+  .insta-grid { grid-template-columns: repeat(3, 1fr); max-width: 1200px; gap: 16px; }
+  .insta-grid blockquote { max-width: 100% !important; }
   .about, .contact { padding: 4rem 2rem; }
   .obra, .instagram { padding: 2rem; }
   .galeria { gap: 2rem; }

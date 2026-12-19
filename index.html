@@ -7,8 +7,26 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Fancybox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" />
-  <!-- Tu CSS personalizado -->
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* MENÚ - va acá adentro para que ande aunque style.css falle */
+    #menuBtn { display: none !important; }
+    #navLinks { display: flex !important; gap: 1.5rem; list-style: none; align-items: center; }
+    @media (max-width: 767px) {
+      #menuBtn { display: block !important; font-size: 1.8rem; background: none; border: none; cursor: pointer; padding: 4px 8px; color: #111; }
+      #navLinks { display: none !important; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; text-align: center; border-bottom: 1px solid #eaeaea; padding: 1rem 0; gap: 0 !important; box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+      #navLinks.open { display: flex !important; }
+      #navLinks li { padding: 12px 0; width: 100%; }
+      #navLinks li a { font-size: 1.1rem; display: block; }
+    }
+    /* INSTAGRAM - celu 1 columna, compu 3 columnas */
+    .insta-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 24px; max-width: 540px; margin: 0 auto; }
+    .insta-grid blockquote { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; }
+    @media (min-width: 900px) {
+      .insta-grid { grid-template-columns: repeat(3, 1fr) !important; max-width: 1200px; }
+      .insta-grid blockquote { max-width: 100% !important; }
+    }
+  </style>
 </head>
 <body class="bg-white text-gray-900 font-sans">
 
@@ -18,12 +36,9 @@
       <h1 class="text-xl font-bold">
         <a href="index.html">Facundo Mamondiz PH</a>
       </h1>
-
-      <!-- Botón hamburguesa - solo celu -->
-      <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button>
-
+      <button id="menuBtn" class="menu-btn block md:hidden" aria-label="Abrir menú">☰</button>
       <nav>
-        <ul id="navLinks" class="nav-links">
+        <ul id="navLinks" class="nav-links hidden md:flex md:space-x-6">
           <li><a href="#obra" class="hover:text-gray-600">Obra</a></li>
           <li><a href="#instagram" class="hover:text-gray-600">Sensibilidades Psico UBA</a></li>
           <li><a href="#sobre-mi" class="hover:text-gray-600">Sobre mí</a></li>
@@ -62,27 +77,14 @@
       <h2>Instagram Sensibilidades</h2>
       <div id="instafeed" class="insta-grid"></div>
       <div class="insta-grid">
-        <!-- 1 - Lara / Ramos - Recibida -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGpJXcoFjO/" data-instgrm-version="14"></blockquote>
-
-        <!-- 2 - ME RECIBÍ - Banda violeta -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGndiHIIAp/" data-instgrm-version="14"></blockquote>
-
-        <!-- 3 - Ludmila Musso - Lic. Psicología -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhGlpDVIO9N/" data-instgrm-version="14"></blockquote>
-
-        <!-- 4 - Inés Sotelo - Última clase teórica -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgIzMQQIAHc/" data-instgrm-version="14"></blockquote>
-
-        <!-- 5 - Práctico - Gabriel Ruiz -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DexflW1kTUD/" data-instgrm-version="14"></blockquote>
-
-        <!-- 6 - Semana Clínica - Freud -->
         <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DduWWdGEdYI/" data-instgrm-version="14"></blockquote>
       </div>
-
 <script async src="//www.instagram.com/embed.js"></script>
-      
     </section>
   
   <!-- Sobre mí -->
