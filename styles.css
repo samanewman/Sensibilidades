@@ -60,7 +60,7 @@ header nav a:hover {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: url("Fotos/Header/01.jpg") no-repeat center center;
+  background: url("fotos/header/01.jpg") no-repeat center center;
   background-size: cover;
   position: relative;
 }
