@@ -14,6 +14,13 @@ body {
   color: #1a1a1a;
   background-color: #ffffff;
   line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 h1, h2, h3 {
@@ -23,11 +30,11 @@ h1, h2, h3 {
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 8vw, 2.5rem);
 }
 
 h2 {
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 6vw, 2rem);
   margin-bottom: 1rem;
 }
 
@@ -35,18 +42,23 @@ h2 {
 header {
   background: #fff;
   border-bottom: 1px solid #eaeaea;
+  padding: 1rem;
 }
 
 header nav ul {
   list-style: none;
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.5rem;
 }
 
 header nav a {
   text-decoration: none;
   color: #333;
   transition: color 0.3s ease;
+  display: inline-block;
+  padding: 8px 4px;
 }
 
 header nav a:hover {
@@ -55,7 +67,8 @@ header nav a:hover {
 
 /* Hero con imagen de fondo */
 .hero {
-  height: 100vh;
+  min-height: 520px;
+  height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,29 +76,31 @@ header nav a:hover {
   background: url("fotos/header/01.jpg") no-repeat center center;
   background-size: cover;
   position: relative;
+  padding: 2rem 1rem;
 }
 
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.4); /* overlay oscuro */
+  background: rgba(0,0,0,0.4);
 }
 
 .hero-content {
   position: relative;
   color: #fff;
   z-index: 1;
+  max-width: 90vw;
 }
 
 .hero-content h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 10vw, 3rem);
   margin-bottom: 0.5rem;
   color: #fff;
 }
 
 .hero-content p {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 4vw, 1.2rem);
   color: #fff;
 }
 
@@ -93,7 +108,7 @@ header nav a:hover {
 .obra {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 1rem;
   text-align: center;
 }
 
@@ -105,14 +120,21 @@ header nav a:hover {
 /* Sección Instagram*/
 .insta-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 16px;
+}
+
+.insta-grid blockquote {
+  margin: 0 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .instagram {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2rem 1rem;
   text-align: center;
 }
 
@@ -126,10 +148,11 @@ header nav a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .thumb {
+  width: 100%;
   max-width: 350px;
   height: auto;
   display: block;
@@ -138,14 +161,16 @@ header nav a:hover {
   transition: transform 0.3s ease;
 }
 
-.thumb:hover {
-  transform: scale(1.05);
+@media (hover: hover) {
+  .thumb:hover {
+    transform: scale(1.05);
+  }
 }
 
 /* Sección Sobre mí */
 .about {
   background: #fafafa;
-  padding: 4rem 2rem;
+  padding: 3rem 1rem;
   text-align: center;
 }
 
@@ -159,12 +184,13 @@ header nav a:hover {
   margin: 0 auto;
   color: #444;
   line-height: 1.6;
+  padding: 0 0.5rem;
 }
 
 /* Sección Contacto */
 .contact {
   background: #fff;
-  padding: 4rem 2rem;
+  padding: 3rem 1rem;
   text-align: center;
   border-top: 1px solid #eee;
 }
@@ -194,8 +220,23 @@ header nav a:hover {
   text-decoration: none;
   margin: 0 0.5rem;
   transition: color 0.3s ease;
+  display: inline-block;
+  padding: 10px 6px;
 }
 
 .social a:hover {
   color: #666;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 600px) {
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .obra, .instagram { padding: 2rem; }
+  .galeria { gap: 2rem; }
+}
+
+@media (min-width: 1000px) {
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+  .about, .contact { padding: 4rem 2rem; }
+  header { padding: 1rem 2rem; }
 }
