@@ -54,15 +54,24 @@ header nav a:hover {
   color: #666;
 }
 
-/* Botón hamburguesa - oculto en compu */
+/* ===== MENÚ - REGLA BASE: COMPU ===== */
+/* En compu: menú visible en fila, botón OCULTO siempre */
+.nav-links {
+  display: flex !important;
+  gap: 1.5rem;
+  list-style: none;
+  align-items: center;
+}
+
 .menu-btn {
-  display: none;
+  display: none !important;
   font-size: 1.8rem;
   background: none;
   border: none;
   cursor: pointer;
   padding: 4px 8px;
   line-height: 1;
+  color: #111;
 }
 
 /* Hero con imagen de fondo */
@@ -235,10 +244,10 @@ header nav a:hover {
   color: #666;
 }
 
-/* ===== RESPONSIVE - CELU ===== */
-@media (max-width: 700px) {
-  /* Menú hamburguesa */
-  .menu-btn { display: block; }
+/* ===== CELU - hasta 767px ===== */
+@media (max-width: 767px) {
+  /* En celu: botón VISIBLE, menú OCULTO hasta tocar */
+  .menu-btn { display: block !important; }
   .nav-links {
     display: none !important;
     position: absolute;
@@ -254,11 +263,17 @@ header nav a:hover {
     box-shadow: 0 10px 20px rgba(0,0,0,0.08);
   }
   .nav-links.open { display: flex !important; }
-  .nav-links li { padding: 12px 0; }
+  .nav-links li { padding: 12px 0; width: 100%; }
   .nav-links li a { font-size: 1.1rem; display: block; }
 }
 
-/* ===== COMPU - vuelve todo a como estaba ===== */
+/* ===== COMPU - desde 768px ===== */
+@media (min-width: 768px) {
+  .menu-btn { display: none !important; }
+  .nav-links { display: flex !important; }
+}
+
+/* ===== COMPU GRANDE ===== */
 @media (min-width: 1000px) {
   .about, .contact { padding: 4rem 2rem; }
   .obra, .instagram { padding: 2rem; }

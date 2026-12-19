@@ -19,11 +19,11 @@
         <a href="index.html">Facundo Mamondiz PH</a>
       </h1>
 
-      <!-- Botón hamburguesa - solo se ve en celu -->
+      <!-- Botón hamburguesa - solo celu -->
       <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button>
 
       <nav>
-        <ul id="navLinks" class="nav-links flex space-x-6">
+        <ul id="navLinks" class="nav-links">
           <li><a href="#obra" class="hover:text-gray-600">Obra</a></li>
           <li><a href="#instagram" class="hover:text-gray-600">Sensibilidades Psico UBA</a></li>
           <li><a href="#sobre-mi" class="hover:text-gray-600">Sobre mí</a></li>
@@ -84,9 +84,6 @@
 <script async src="//www.instagram.com/embed.js"></script>
       
     </section>
-    
-
-    
   
   <!-- Sobre mí -->
   <section id="sobre-mi" class="about">
@@ -125,7 +122,6 @@
       links.classList.toggle('open');
       btn.textContent = links.classList.contains('open') ? '✕' : '☰';
     });
-    // Cerrar menú cuando tocan un link
     links.querySelectorAll('a').forEach(a => {
       a.addEventListener('click', () => {
         links.classList.remove('open');
