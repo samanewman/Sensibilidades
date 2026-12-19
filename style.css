@@ -17,9 +17,9 @@ header nav a:hover { color: #666; }
 .instagram { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; text-align: center; scroll-margin-top: 80px; }
 
 /* INSTAGRAM - CELU: 1 columna */
-.insta-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 540px; margin: 0 auto; }
-.insta-grid blockquote { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; }
-
+.insta-grid { display: grid; grid-template-columns: 1fr; gap: 24px; width: 100%; max-width: 540px; margin: 0 auto; justify-items: center; padding: 0 12px; box-sizing: border-box; }
+.insta-grid blockquote, .insta-grid .instagram-media { margin: 0 auto !important; min-width: 0 !important; width: 100% !important; max-width: 540px !important; display: flex !important; justify-content: center !important; }
+.insta-grid iframe { margin: 0 auto !important; }
 .galeria { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 .thumb { width: 100%; max-width: 350px; height: auto; display: block; margin: 0 auto; }
 .about { background: #fafafa; padding: 3rem 1rem; text-align: center; scroll-margin-top: 80px; }
